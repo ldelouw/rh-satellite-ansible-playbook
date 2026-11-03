@@ -3,18 +3,13 @@
 sat_hostname: sat.example.com
 sat_url: "https://{{ sat_hostname }}"
 
-# Reserved for future usage
-capules:
-- capsule1.example.com
-- capsule2.example.com
-
 # Needs to be a user with the admin role
 sat_user: "admin"
 
 # Please use the encrypted passwd.yml ansible vault file
 # sat_passwd: some-pass
 
-# If you provided another location during the Satellite installation, change it
+# If you provided another Organization during the Satellite installation, change it
 organization: "lab"
 
 # Where the manifest is stored
@@ -280,7 +275,7 @@ additional_products:
 additional_repos:
 # Example for an internal repository where not proxy should be used
 #  - name: "internal-repo"
-#    url: "https://internal.example-com/some/repo"
+#    url: "https://internal.example.com/some/repo"
 #    product: "{{ organization }}_oss"
 #    gpg_key: RPM-GPG-KEY-INTERNAL
 #    http_proxy_policy: "none"
@@ -291,6 +286,13 @@ additional_repos:
     product: "{{ organization }}_oss"
     os_version: "rhel-8"
     gpg_key: RPM-GPG-KEY-EPEL-8
+
+# EPEL URL to be changed to your closest mirror server
+  - name: "epel9"
+    url: "https://ftp.tu-chemnitz.de/pub/linux/fedora-epel/9/Everything/x86_64/"
+    product: "{{ organization }}_oss"
+    os_version: "rhel-9"
+    gpg_key: RPM-GPG-KEY-EPEL-9
 
 # Define content views
 #
@@ -485,7 +487,6 @@ activation_keys:
 #    attr_lastname: "sn"
 #    attr_mail: "mail"
 #    onthefly_register: true
-    # - { name: "AD Ressources", host: "", account: "", account_password: "", base_dn: "", groups_base: "", ldap_filter: "", tls: True, validate_certs: True, server_type: "active_directory", port: 636}
 
 #usergroups:
 #  - { name: "Admin Group1", admin: True, auth_source: "LDAP Server", external_group_name: "admins" }
